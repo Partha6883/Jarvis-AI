@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JARVIS Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <h2>JARVIS Assistant</h2>
+        <div id="chat-box" class="chat-box"></div>
+
+        <div style="margin-bottom:10px;">
+            <label style="margin-right:10px;">Voice:</label>
+            <select id="voiceSelect" onchange="setVoicePreference()">
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+            </select>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="command" placeholder="Type or speak a command...">
+            <button onclick="sendCommand()">Send</button>
+            <button onclick="startVoice()">🎤</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

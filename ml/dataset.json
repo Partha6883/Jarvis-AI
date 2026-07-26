@@ -1,0 +1,450 @@
+{
+  "intents": [
+
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello",
+        "hi",
+        "hey",
+        "good morning",
+        "good evening",
+        "good afternoon",
+        "greetings",
+        "hi jarvis",
+        "hello assistant",
+        "hey there",
+        "nice to see you",
+        "are you online",
+        "are you active",
+        "jarvis wake up",
+        "start assistant"
+      ],
+      "responses": [
+        "Hello {name}",
+        "Hi {name}, how can I assist you?",
+        "Greetings {name}"
+      ]
+    },
+
+    {
+      "tag": "farewell",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "talk later",
+        "exit",
+        "quit",
+        "close assistant",
+        "stop jarvis",
+        "end session",
+        "terminate program",
+        "shutdown assistant",
+        "sign off",
+        "disconnect",
+        "log out assistant",
+        "finish session"
+      ],
+      "responses": [
+        "Goodbye {name}",
+        "Session ended. See you soon {name}"
+      ]
+    },
+
+    {
+      "tag": "time",
+      "patterns": [
+        "what time is it",
+        "current time",
+        "tell me the time",
+        "time now",
+        "show system time",
+        "present time",
+        "display time",
+        "clock time",
+        "what is the time now",
+        "give me time",
+        "tell current time",
+        "show clock",
+        "system clock",
+        "jarvis time",
+        "check time"
+      ],
+      "responses": [
+        "The current time is {time}"
+      ]
+    },
+
+    {
+      "tag": "date",
+      "patterns": [
+        "what is today's date",
+        "current date",
+        "date today",
+        "show today's date",
+        "tell me the date",
+        "present date",
+        "calendar date",
+        "display date",
+        "what date is today",
+        "give today's date",
+        "system date",
+        "check date",
+        "jarvis date",
+        "today's calendar",
+        "show calendar date"
+      ],
+      "responses": [
+        "Today's date is {date}"
+      ]
+    },
+
+    {
+      "tag": "day",
+      "patterns": [
+        "what day is today",
+        "current day",
+        "tell me the day",
+        "day today",
+        "show today's day",
+        "present day",
+        "which weekday is today",
+        "display day",
+        "what is the day now",
+        "give day name",
+        "check weekday",
+        "calendar day",
+        "jarvis day",
+        "today weekday",
+        "show weekday"
+      ],
+      "responses": [
+        "Today is {day}"
+      ]
+    },
+
+    {
+      "tag": "identity",
+      "patterns": [
+        "who are you",
+        "what are you",
+        "introduce yourself",
+        "identify yourself",
+        "what is your name",
+        "describe yourself",
+        "tell me about yourself",
+        "who is jarvis",
+        "what is jarvis",
+        "define yourself",
+        "state your identity",
+        "assistant identity",
+        "who am i talking to",
+        "your introduction",
+        "assistant name"
+      ],
+      "responses": [
+        "I am Jarvis, your AI assistant powered by machine learning."
+      ]
+    },
+
+    {
+      "tag": "creator",
+      "patterns": [
+        "who created you",
+        "who made you",
+        "who built you",
+        "who developed you",
+        "who programmed you",
+        "who designed you",
+        "who is your developer",
+        "who is your creator",
+        "who coded you",
+        "who engineered you",
+        "who owns you",
+        "who maintains you",
+        "your creator",
+        "your developer name",
+        "who trained you"
+      ],
+      "responses": [
+        "I was created by Partha as a machine learning assistant project."
+      ]
+    },
+
+    {
+      "tag": "help",
+      "patterns": [
+        "help",
+        "assist me",
+        "i need help",
+        "can you help me",
+        "support",
+        "guide me",
+        "show help options",
+        "what can you do",
+        "help menu",
+        "how do you work",
+        "instructions",
+        "usage help",
+        "assistant help",
+        "help section",
+        "need assistance"
+      ],
+      "responses": [
+        "You can ask me about time, date, identity, and more."
+      ]
+    },
+
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thank you",
+        "thanks",
+        "thanks jarvis",
+        "thank you assistant",
+        "appreciate it",
+        "much appreciated",
+        "thanks a lot",
+        "thank you very much",
+        "grateful",
+        "thanks for help",
+        "thank you so much",
+        "i appreciate you",
+        "many thanks",
+        "cheers",
+        "thanks buddy"
+      ],
+      "responses": [
+        "You're welcome {name}"
+      ]
+    },
+
+    {
+      "tag": "apology",
+      "patterns": [
+        "sorry",
+        "i am sorry",
+        "my mistake",
+        "apologies",
+        "pardon me",
+        "forgive me",
+        "sorry about that",
+        "excuse me",
+        "i apologize",
+        "my apologies",
+        "regret that",
+        "sorry jarvis",
+        "sorry assistant",
+        "please forgive",
+        "that was my fault"
+      ],
+      "responses": [
+        "No problem {name}"
+      ]
+    },
+
+    {
+      "tag": "confirmation",
+      "patterns": [
+        "okay",
+        "ok",
+        "yes",
+        "sure",
+        "confirm",
+        "agreed",
+        "that is correct",
+        "correct",
+        "affirmative",
+        "proceed",
+        "continue",
+        "go ahead",
+        "approved",
+        "confirmed",
+        "alright"
+      ],
+      "responses": [
+        "Understood {name}"
+      ]
+    },
+
+    {
+      "tag": "motivation",
+      "patterns": [
+        "motivate me",
+        "give motivation",
+        "inspire me",
+        "say something inspiring",
+        "i need motivation",
+        "encourage me",
+        "say a motivational quote",
+        "boost my confidence",
+        "motivate me jarvis",
+        "give me encouragement",
+        "positive words",
+        "uplift me",
+        "inspiration please",
+        "push me to work",
+        "say something positive"
+      ],
+      "responses": [
+        "Keep pushing forward {name}. Success comes with consistency."
+      ]
+    },
+
+    {
+      "tag": "compliment",
+      "patterns": [
+        "you are smart",
+        "you are intelligent",
+        "good job",
+        "well done",
+        "nice work",
+        "you are helpful",
+        "you are awesome",
+        "great assistant",
+        "you are amazing",
+        "you are impressive",
+        "excellent work",
+        "good assistant",
+        "fantastic job",
+        "you did well",
+        "nice performance"
+      ],
+      "responses": [
+        "Thank you {name}. I am here to assist you."
+      ]
+    },
+
+    {
+      "tag": "status",
+      "patterns": [
+        "how are you",
+        "how is it going",
+        "are you fine",
+        "are you working properly",
+        "system status",
+        "assistant status",
+        "are you functioning",
+        "is everything working",
+        "are you okay",
+        "jarvis status",
+        "health check",
+        "assistant health",
+        "system health",
+        "working condition",
+        "are you operational"
+      ],
+      "responses": [
+        "I am functioning normally {name}."
+      ]
+    },
+
+    {
+      "tag": "capabilities",
+      "patterns": [
+        "what can you do",
+        "list your features",
+        "your capabilities",
+        "your functions",
+        "what are your features",
+        "what tasks can you perform",
+        "show your skills",
+        "assistant abilities",
+        "describe your functions",
+        "what services do you provide",
+        "what operations can you handle",
+        "tell your capabilities",
+        "assistant skills",
+        "function list",
+        "what are you capable of"
+      ],
+      "responses": [
+        "I can provide time, date, identity information, and conversational support."
+      ]
+    },
+    {
+  "tag": "project_info",
+  "patterns": [
+    "tell me about this project",
+    "explain this project",
+    "project details",
+    "what is this system",
+    "describe this assistant",
+    "what have we built",
+    "project progress",
+    "current project status",
+    "what is the aim of this project",
+    "describe jarvis project",
+    "about this ml project",
+    "technical details of this project",
+    "how does this system work",
+    "project overview",
+    "what is the architecture of this assistant"
+  ],
+  "responses": [
+    "This project is a full stack AI assistant built using Flask, MongoDB, machine learning for intent classification, and browser-based voice integration. It supports 18 structured intents and dynamic voice interaction."
+  ]
+},
+{
+  "tag": "followup_time",
+  "patterns": [
+    "and the date",
+    "what about date",
+    "tell me that too",
+    "what about today",
+    "and today"
+  ],
+  "responses": []
+},
+{
+  "tag": "add_note",
+  "patterns": [
+    "add note",
+    "save note",
+    "create note",
+    "write note",
+    "remember this",
+    "store note",
+    "note this",
+    "make a note",
+    "add a reminder",
+    "save a reminder"
+  ],
+  "responses": []
+},
+{
+  "tag": "view_notes",
+  "patterns": [
+    "show my notes",
+    "view notes",
+    "list notes",
+    "display notes",
+    "what are my notes",
+    "show saved notes",
+    "open notes",
+    "read my notes",
+    "show reminders",
+    "list reminders"
+  ],
+  "responses": []
+},
+{
+  "tag": "delete_note",
+  "patterns": [
+    "delete note",
+    "remove note",
+    "erase note",
+    "clear note",
+    "delete reminder",
+    "remove reminder",
+    "erase reminder",
+    "clear reminder",
+    "delete saved note",
+    "remove saved note"
+  ],
+  "responses": []
+}
+
+  ]
+}
