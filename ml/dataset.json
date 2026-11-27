@@ -364,87 +364,88 @@
       ]
     },
     {
-  "tag": "project_info",
-  "patterns": [
-    "tell me about this project",
-    "explain this project",
-    "project details",
-    "what is this system",
-    "describe this assistant",
-    "what have we built",
-    "project progress",
-    "current project status",
-    "what is the aim of this project",
-    "describe jarvis project",
-    "about this ml project",
-    "technical details of this project",
-    "how does this system work",
-    "project overview",
-    "what is the architecture of this assistant"
-  ],
-  "responses": [
-    "This project is a full stack AI assistant built using Flask, MongoDB, machine learning for intent classification, and browser-based voice integration. It supports 18 structured intents and dynamic voice interaction."
-  ]
-},
-{
-  "tag": "followup_time",
-  "patterns": [
-    "and the date",
-    "what about date",
-    "tell me that too",
-    "what about today",
-    "and today"
-  ],
-  "responses": []
-},
-{
-  "tag": "add_note",
-  "patterns": [
-    "add note",
-    "save note",
-    "create note",
-    "write note",
-    "remember this",
-    "store note",
-    "note this",
-    "make a note",
-    "add a reminder",
-    "save a reminder"
-  ],
-  "responses": []
-},
-{
-  "tag": "view_notes",
-  "patterns": [
-    "show my notes",
-    "view notes",
-    "list notes",
-    "display notes",
-    "what are my notes",
-    "show saved notes",
-    "open notes",
-    "read my notes",
-    "show reminders",
-    "list reminders"
-  ],
-  "responses": []
-},
-{
-  "tag": "delete_note",
-  "patterns": [
-    "delete note",
-    "remove note",
-    "erase note",
-    "clear note",
-    "delete reminder",
-    "remove reminder",
-    "erase reminder",
-    "clear reminder",
-    "delete saved note",
-    "remove saved note"
-  ],
-  "responses": []
-}
+       "tag": "project_info",
+        "patterns": [
+          "tell me about this project",
+          "explain this project",
+          "project details",
+          "what is this system",
+          "describe this assistant",
+          "what have we built",
+          "project progress",
+          "current project status",
+          "what is the aim of this project",
+          "describe jarvis project",
+          "about this ml project",
+          "technical details of this project",
+          "how does this system work",
+          "project overview",
+          "what is the architecture of this assistant"
+        ],
+          "responses": [
+              "This project is a full stack AI assistant built using Flask, MongoDB, machine learning for intent classification, and browser-based voice integration. It supports 18 structured intents and dynamic voice interaction."
+            ]
+    },
+      {
+        "tag": "followup_time",
+          "patterns": [
+            "and the date",
+            "what about date",
+            "tell me that too",
+            "what about today",
+            "and today"
+          ],
+          "responses": []
+      },
+      {
+        "tag": "add_note",
+          "patterns": [
+              "add note",
+              "save note",
+              "create note",
+              "write note",
+              "remember this",
+              "store note",
+              "note this",
+              "make a note",
+              "add a reminder",
+              "save a reminder"
+            ],
+            "responses": []
+      },
+      {
+        "tag": "view_notes",
+          "patterns": [
+              "show my notes",
+              "view notes",
+              "list notes",
+              "display notes",
+              "what are my notes",
+              "show saved notes",
+              "open notes",
+              "read my notes",
+              "show reminders",
+              "list reminders"
+          ],
+          "responses": []
+      },
+      {
+        "tag": "delete_note",
+          "patterns": [
+              "delete note",
+              "remove note",
+              "erase note",
+              "clear note",
+              "delete reminder",
+              "remove reminder",
+              "erase reminder",
+              "clear reminder",
+              "delete saved note",
+              "remove saved note"
+            ],
+            "responses": []
+        }
 
-  ]
+      ]
 }
+      

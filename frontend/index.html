@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b16" />
+  <title>JARVIS — AI Student Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="auth-logo">JARVIS<span>AI STUDENT ASSISTANT</span></div><div class="auth-tagline">Your personal intelligence.<br>Built around your goals.</div><div class="auth-foot">PERSONAL • CONTEXT-AWARE • PRODUCTIVE</div></div>
+    <div class="auth-panel">
+      <div class="mobile-logo">JARVIS <span>AI ASSISTANT</span></div>
+      <div class="auth-tabs"><button class="auth-tab active" data-auth="login">Sign in</button><button class="auth-tab" data-auth="register">Create account</button></div>
+      <div id="login-form-wrap">
+        <p class="eyebrow">WELCOME BACK</p><h1>Good to see you.</h1><p class="muted">Sign in to continue to your assistant.</p>
+        <form id="login-form" class="form-stack"><label>Email address<input id="login-email" type="email" placeholder="you@example.com" required autocomplete="email"></label><label>Password<input id="login-password" type="password" placeholder="Enter your password" required autocomplete="current-password"></label><button class="primary-btn full" type="submit">Sign in <span>→</span></button><p id="login-error" class="form-error"></p></form>
+        <p class="switch-copy">New to JARVIS? <button class="text-button" data-auth="register">Create an account</button></p>
+      </div>
+      <div id="register-form-wrap" class="hidden">
+        <p class="eyebrow">GET STARTED</p><h1>Build your JARVIS.</h1><p class="muted">One account for your study workflow.</p>
+        <form id="register-form" class="form-stack"><label>Full name<input id="register-name" type="text" placeholder="Your name" required autocomplete="name"></label><label>Email address<input id="register-email" type="email" placeholder="you@example.com" required autocomplete="email"></label><label>Password<input id="register-password" type="password" minlength="6" placeholder="At least 6 characters" required autocomplete="new-password"></label><button class="primary-btn full" type="submit">Create account <span>→</span></button><p id="register-error" class="form-error"></p></form>
+        <p class="switch-copy">Already registered? <button class="text-button" data-auth="login">Sign in</button></p>
+      </div>
+      <div class="api-note"><span class="status-dot"></span><span id="api-status">Connecting to local JARVIS server…</span><button id="settings-open" class="icon-btn tiny" title="Backend settings">⚙</button></div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#chat" aria-label="JARVIS home"><span class="brand-mark">J</span><span class="brand-word">JARVIS<small>AI ASSISTANT</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="chat"><span class="nav-icon">◉</span><span>Assistant</span></button>
+        <button class="nav-item" data-page="notes"><span class="nav-icon">▤</span><span>Notes</span><span class="nav-hint">CHAT</span></button>
+        <button class="nav-item" data-page="assignments"><span class="nav-icon">▦</span><span>Assignments</span></button>
+        <button class="nav-item" data-page="planner"><span class="nav-icon">✳</span><span>Study planner</span></button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">♙</span><span>Student profile</span></button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span><span>Conversation history</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="server-card"><span class="status-dot"></span><div><strong>Local server</strong><small id="sidebar-server">Checking connection</small></div></div><button id="logout-btn" class="nav-item logout"><span class="nav-icon">⇥</span><span>Sign out</span></button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="mobile-brand">JARVIS <span>AI</span></div><div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-crumb">Assistant</strong></div><div class="top-actions"><span class="top-date" id="today-label"></span><button id="theme-btn" class="icon-btn" title="Toggle appearance">◐</button><div class="user-menu"><div class="avatar" id="user-avatar">P</div><div class="user-menu-name"><strong id="top-user-name">Student</strong><small>Student account</small></div></div></div></header>
+
+      <section id="page-chat" class="page active-page">
+        <div class="chat-heading"><div><p class="eyebrow">YOUR PERSONAL AI</p><h1>What are we working on?</h1><p class="muted">Ask a question, manage tasks, or plan your next study session.</p></div><div class="online-pill"><span class="status-dot"></span> Assistant ready</div></div>
+        <div class="chat-layout"><div class="chat-main panel">
+          <div id="chat-messages" class="chat-messages"><div class="welcome-message"><div class="bot-avatar large">J</div><div><h3>Hi <span id="welcome-name">there</span>, I'm JARVIS.</h3><p>I can answer questions, remember conversational context, manage assignments and notes, and help you plan your studies.</p></div></div><div class="suggestion-row"><button class="suggestion" data-prompt="Create a study plan for this week">✳ Create a study plan</button><button class="suggestion" data-prompt="Show my assignments">▦ View assignments</button><button class="suggestion" data-prompt="Add a note titled Study goals with content: Revise one topic every day">＋ Add a note</button><button class="suggestion" data-prompt="What can you help me with?">↗ What can you do?</button></div></div>
+          <div class="chat-compose"><button id="mic-btn" class="compose-icon" title="Voice input">♩</button><textarea id="chat-input" rows="1" placeholder="Message JARVIS… (Enter to send, Shift+Enter for new line)"></textarea><button id="send-btn" class="send-btn" title="Send message">↑</button></div><div class="compose-foot"><span id="voice-status">Text and voice supported in compatible browsers</span><span>JARVIS can make mistakes. Verify important details.</span></div>
+        </div><aside class="chat-aside"><div class="panel side-panel"><div class="panel-title"><span class="title-icon blue">✦</span><div><h3>Quick actions</h3><p>Jump into your workflow</p></div></div><button class="quick-action" data-page="assignments"><span class="quick-icon cyan">▦</span><span><strong>Manage assignments</strong><small>Track upcoming deadlines</small></span><span class="arrow">↗</span></button><button class="quick-action" data-page="planner"><span class="quick-icon purple">✳</span><span><strong>Build a study plan</strong><small>Organize your next 7 days</small></span><span class="arrow">↗</span></button><button class="quick-action" data-page="profile"><span class="quick-icon green">♙</span><span><strong>Personalize JARVIS</strong><small>Update academic context</small></span><span class="arrow">↗</span></button></div><div class="panel side-panel"><div class="panel-title"><span class="title-icon purple">◷</span><div><h3>Conversation memory</h3><p>Context-aware follow-ups</p></div></div><p class="aside-copy">Continue naturally with prompts like “explain that more” or “give me an example.” JARVIS uses recent conversation history when responding.</p><button class="secondary-btn full" data-page="history">View conversation history →</button></div><div class="panel mini-stats"><div><span>Backend</span><strong id="backend-indicator">Checking</strong></div><div><span>AI provider</span><strong>Gemini</strong></div></div></aside></div>
+      </section>
+
+      <section id="page-notes" class="page">
+        <div class="page-heading"><div><p class="eyebrow">KNOWLEDGE SPACE</p><h1>Notes management</h1><p class="muted">Capture ideas and study notes through natural language.</p></div><button class="primary-btn" data-note-prompt>＋ Add note with JARVIS</button></div>
+        <div class="notice-card"><span class="notice-icon">i</span><div><strong>Notes are managed through assistant commands</strong><p>The current backend handles notes through the chat command processor. Use the button to create a note or ask JARVIS to show, search, or delete notes.</p></div></div>
+        <div class="feature-grid three"><button class="feature-card" data-send-prompt="Add a note titled DBMS Revision with content: Review normalization, transactions, and indexing"><span class="feature-symbol cyan">＋</span><strong>Create a note</strong><small>Save a title and its content</small></button><button class="feature-card" data-send-prompt="Show my notes"><span class="feature-symbol purple">▤</span><strong>View my notes</strong><small>Retrieve your saved notes</small></button><button class="feature-card" data-send-prompt="Help me find a note about DBMS"><span class="feature-symbol green">⌕</span><strong>Find a note</strong><small>Ask for a topic or keyword</small></button></div>
+        <div class="panel content-panel"><div class="panel-title"><span class="title-icon blue">✦</span><div><h3>Try a note command</h3><p>JARVIS will process it and show the result in chat.</p></div></div><div class="command-chips"><button data-send-prompt="Add a note titled Project ideas with content: Explore an AI-powered student planner">“Add a note titled Project ideas…”</button><button data-send-prompt="Show all my notes">“Show all my notes”</button><button data-send-prompt="Delete my note titled Project ideas">“Delete my note titled…”</button></div><button class="secondary-btn" data-page="chat">Open assistant →</button></div>
+      </section>
+
+      <section id="page-assignments" class="page">
+        <div class="page-heading"><div><p class="eyebrow">ACADEMIC TRACKER</p><h1>Assignments</h1><p class="muted">Keep your deadlines and coursework organized.</p></div><button id="toggle-assignment-form" class="primary-btn">＋ Add assignment</button></div>
+        <div class="stats-grid"><div class="stat-card"><span class="stat-icon cyan">▦</span><div><small>Total assignments</small><strong id="stat-total">—</strong></div></div><div class="stat-card"><span class="stat-icon amber">◷</span><div><small>Pending</small><strong id="stat-pending">—</strong></div></div><div class="stat-card"><span class="stat-icon red">!</span><div><small>Overdue</small><strong id="stat-overdue">—</strong></div></div><div class="stat-card"><span class="stat-icon green">✓</span><div><small>Completed</small><strong id="stat-completed">—</strong></div></div></div>
+        <div id="assignment-form-panel" class="panel form-panel hidden"><div class="panel-title"><span class="title-icon blue">＋</span><div><h3>Add an assignment</h3><p>Save it to your JARVIS account.</p></div><button id="close-assignment-form" class="icon-btn push-right">×</button></div><form id="assignment-form" class="form-grid"><label>Assignment title *<input id="assignment-title" required placeholder="e.g. DBMS Lab Report"></label><label>Subject *<input id="assignment-subject" required placeholder="e.g. Database Management Systems"></label><label class="span-two">Description<textarea id="assignment-description" rows="2" placeholder="Instructions or notes (optional)"></textarea></label><label>Due date *<input id="assignment-due" type="date" required></label><div class="form-actions"><button type="submit" class="primary-btn">Save assignment</button><button type="button" id="cancel-assignment" class="secondary-btn">Cancel</button></div><p id="assignment-form-error" class="form-error span-two"></p></form></div>
+        <div class="panel content-panel"><div class="list-toolbar"><div><h3>Your coursework</h3><p class="muted" id="assignment-subtitle">Loading assignments…</p></div><div class="toolbar-controls"><input id="assignment-search" class="search-input" placeholder="Search assignments…"><select id="assignment-filter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select></div></div><div id="assignments-list" class="assignment-list"><div class="loading-line">Loading assignments…</div></div><div id="assignment-empty" class="empty-state hidden"><span>▦</span><h3>No assignments found</h3><p>Add an assignment or adjust your search.</p></div></div>
+      </section>
+
+      <section id="page-planner" class="page">
+        <div class="page-heading"><div><p class="eyebrow">FOCUS WITH INTENTION</p><h1>Study planner</h1><p class="muted">Generate a personalized seven-day plan using your profile and pending deadlines.</p></div><div class="planner-mark">✳</div></div>
+        <div class="planner-banner"><div><span class="eyebrow">YOUR NEXT 7 DAYS</span><h2>Make your study time count.</h2><p>JARVIS can use your study availability, subjects, goals, and assignment due dates to create a realistic schedule.</p></div><div class="planner-orb">✦</div></div>
+        <div class="panel planner-controls"><label>Extra instructions <textarea id="planner-instructions" rows="3" placeholder="e.g. Give more time to DBMS and reserve Sunday for revision."></textarea></label><div class="planner-actions"><span class="muted">Make sure your profile and assignments are up to date.</span><button id="generate-plan-btn" class="primary-btn">✳ Generate study plan</button></div><p id="planner-error" class="form-error"></p></div>
+        <div class="panel content-panel plan-result-panel"><div class="panel-title"><span class="title-icon purple">✳</span><div><h3>Your study plan</h3><p id="plan-meta">Your generated plan will appear here.</p></div><button id="load-plan-btn" class="secondary-btn push-right">Load saved plan</button></div><div id="study-plan-result" class="plan-result"><div class="empty-state"><span>✳</span><h3>No plan generated yet</h3><p>Generate a plan to see your schedule here.</p></div></div></div>
+      </section>
+
+      <section id="page-profile" class="page">
+        <div class="page-heading"><div><p class="eyebrow">PERSONALIZATION</p><h1>Student profile</h1><p class="muted">Give JARVIS the context it needs to tailor your study support.</p></div><div class="profile-avatar" id="profile-avatar">P</div></div>
+        <div class="profile-layout"><form id="profile-form" class="panel profile-form"><div class="panel-title"><span class="title-icon blue">♙</span><div><h3>Academic details</h3><p>These preferences are saved in MongoDB.</p></div></div><label>Course<input id="profile-course" placeholder="e.g. B.E."></label><label>Branch<input id="profile-branch" placeholder="e.g. Information Science and Engineering"></label><div class="form-grid"><label>Semester<input id="profile-semester" type="number" min="1" max="12" placeholder="e.g. 5"></label><label>Daily study hours<input id="profile-hours" type="number" min="0" max="24" step="0.5" placeholder="e.g. 3"></label></div><label>Subjects <span class="label-hint">Separate with commas</span><input id="profile-subjects" placeholder="DBMS, Machine Learning, Networks"></label><label>Learning goals<textarea id="profile-goals" rows="3" placeholder="What do you want to achieve?"></textarea></label><label>Preferred response style<select id="profile-style"><option value="Simple and concise">Simple and concise</option><option value="Detailed explanations">Detailed explanations</option><option value="Exam-focused answers">Exam-focused answers</option><option value="Step-by-step guidance">Step-by-step guidance</option></select></label><button type="submit" class="primary-btn">Save profile</button><p id="profile-message" class="form-message"></p></form>
+        <aside class="profile-side"><div class="panel profile-summary"><div class="panel-title"><span class="title-icon cyan">◎</span><div><h3>Profile summary</h3><p>What JARVIS knows about you</p></div></div><div class="summary-identity"><div class="profile-avatar large" id="summary-avatar">P</div><div><strong id="summary-name">Student</strong><small id="summary-course">Add your course and branch</small></div></div><div class="summary-row"><span>Branch</span><strong id="summary-branch">Not set</strong></div><div class="summary-row"><span>Semester</span><strong id="summary-semester">Not set</strong></div><div class="summary-row"><span>Daily study time</span><strong id="summary-hours">Not set</strong></div><div class="summary-row"><span>Response style</span><strong id="summary-style">Simple and concise</strong></div></div><div class="panel tip-panel"><span class="feature-symbol green">✓</span><h3>Better context, better help</h3><p>Profile information can help personalize Gemini answers and make study plans more relevant.</p></div></aside></div>
+      </section>
+
+      <section id="page-history" class="page">
+        <div class="page-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h1>Conversation history</h1><p class="muted">Review recent commands and responses saved by JARVIS.</p></div><button id="refresh-history" class="secondary-btn">↻ Refresh</button></div>
+        <div class="panel content-panel"><div class="list-toolbar"><div><h3>Recent conversations</h3><p class="muted">Recent history for the signed-in account.</p></div><input id="history-search" class="search-input" placeholder="Search history…"></div><div id="history-list" class="history-list"><div class="loading-line">Loading history…</div></div><div id="history-empty" class="empty-state hidden"><span>◷</span><h3>No history available</h3><p>Start chatting with JARVIS to build your conversation history.</p></div></div>
+      </section>
+
+      <footer class="app-footer"><span>JARVIS <b>●</b> AI-Based Personal and Student Productivity Assistant</span><span>Local development · Flask + MongoDB + Gemini</span></footer>
+    </main>
+  </div>
+  <dialog id="settings-dialog" class="settings-dialog"><form method="dialog"><div class="panel-title"><div><h3>Backend connection</h3><p>Point the frontend to your Flask server.</p></div><button class="icon-btn push-right" value="cancel">×</button></div><label>Backend base URL<input id="backend-url" type="url" placeholder="http://127.0.0.1:5000" required></label><p class="muted small-text">Use the URL where your Flask app is running. This setting is stored in this browser only.</p><button id="save-settings" class="primary-btn full" value="save">Save connection</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
